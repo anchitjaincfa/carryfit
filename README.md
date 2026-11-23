@@ -7,7 +7,7 @@ CarryFit is a trainer-first product demo for adapting an assigned workout to lim
 ## Product flow
 
 1. Client completes a readiness check.
-2. Client confirms a preloaded demo gym's equipment and load limits.
+2. Client confirms a preloaded demo gym's equipment .
 3. A deterministic engine keeps compatible exercises unchanged and ranks substitutions for unavailable ones.
 4. The client reviews the proposed plan while it is read-only.
 5. The coach approves, edits, skips, or rejects each change.
@@ -29,6 +29,10 @@ The demo is a dependency-free static web app deployable on Vercel. Domain logic 
 ## Demo personas
 
 Maya Chen (coach) and Alex Rivera (client) are fictional. Nothing is sent, uploaded, or persisted beyond the browser session.
+
+## Deployment privacy
+
+The GitHub repository is private. The deployment sends a noindex header and excludes tests and internal documentation from its output.
 
 ## Engine ruleset
 
