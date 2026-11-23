@@ -186,7 +186,7 @@ document.addEventListener("change", event => {
   if (event.target.id === "equipment-confirmed") { document.querySelector("[data-action=build-plan]").disabled = !event.target.checked; return; }
   if (event.target.name === "readiness") setState({readiness:event.target.value});
   if (event.target.closest(".equipment-check")) {
-    const checked = [...document.querySelectorAll(".equipment-check input:checked")].map(input => input.value);
+    const checked = [...document.querySelectorAll(".equipment-grid input:checked")].map(input => input.value);
     setState({equipment:checked});
   }
   if (event.target.matches("[data-alt]") && event.target.value) {
