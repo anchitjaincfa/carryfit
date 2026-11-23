@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101511" />
+  <meta name="description" content="CarryFit rebuilds coach-assigned workouts for the equipment available while travelling." />
+  <title>CarryFit - Travel mode for coached workouts</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="CarryFit home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>CarryFit</span>
+    </a>
+    <div class="header-meta">
+      <span class="demo-pill">Demo · fictional data</span>
+      <button class="ghost-button compact" id="reset-demo" type="button">Reset demo</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Travel mode for coached training</p>
+        <h1 id="hero-title">Your coach's plan,<br><em>rebuilt for this gym.</em></h1>
+        <p class="hero-lede">Confirm what's available. See every change. Get your coach's sign-off before the first set.</p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-action="start">Try Alex's travel workout <span aria-hidden="true">→</span></button>
+          <span class="microcopy">No sign-up · no photo upload · nothing is sent</span>
+        </div>
+      </div>
+      <div class="hero-proof" aria-label="Workout adaptation preview">
+        <div class="proof-topline">
+          <span>Thursday · Strength A</span>
+          <span class="status-dot">Coach reviewed</span>
+        </div>
+        <div class="proof-card muted">
+          <div class="movement-icon" aria-hidden="true">01</div>
+          <div><span class="proof-label">Original</span><strong>Back squat</strong><small>Rack + barbell</small></div>
+          <span class="strike-badge">Unavailable</span>
+        </div>
+        <div class="connector" aria-hidden="true"><span></span>rules v1.0<span></span></div>
+        <div class="proof-card accent">
+          <div class="movement-icon" aria-hidden="true">01</div>
+          <div><span class="proof-label">Adapted</span><strong>Goblet squat</strong><small>4 × 8–10 · 3-1-1 tempo</small></div>
+          <span class="ok-badge">Approved</span>
+        </div>
+        <p class="proof-note">Load ceiling disclosed · movement pattern preserved</p>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Product principles">
+      <div><strong>Rules, not mystery</strong><span>Every swap cites the rules that produced it.</span></div>
+      <div><strong>Coach in control</strong><span>Clients wait for approval before training.</span></div>
+      <div><strong>Honest demo</strong><span>Equipment lists are preloaded, never photo-detected.</span></div>
+    </section>
+
+    <section class="product-shell" id="demo" aria-labelledby="demo-title">
+      <div class="shell-header">
+        <div>
+          <p class="eyebrow">Interactive product demo</p>
+          <h2 id="demo-title">Thursday · Strength A</h2>
+        </div>
+        <div class="persona-switcher" role="group" aria-label="View demo as">
+          <button type="button" class="persona active" data-role="client"><span class="avatar alex">AR</span><span>Alex<small>Client</small></span></button>
+          <button type="button" class="persona" data-role="coach"><span class="avatar maya">MC</span><span>Maya<small>Coach</small></span></button>
+        </div>
+      </div>
+      <div class="demo-banner">
+        <span aria-hidden="true">ⓘ</span>
+        <p><strong>Product simulation.</strong> This demo uses preloaded equipment. It does not analyze photos, upload files, or send messages.</p>
+      </div>
+      <div id="app" aria-live="polite"></div>
+    </section>
+
+    <section class="how-it-works" aria-labelledby="how-title">
+      <p class="eyebrow">Designed around trust</p>
+      <h2 id="how-title">The original plan stays in view.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Confirm the room</h3><p>Choose a hotel preset, then correct the equipment list and load limits.</p></article>
+        <article><span>02</span><h3>Review the reasoning</h3><p>Unchanged work stays unchanged. Every substitute explains its tradeoffs.</p></article>
+        <article><span>03</span><h3>Wait for Maya</h3><p>The proposed workout is read-only until the coach approves, edits, or skips it.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">C</span><span>CarryFit</span></a>
+    <p>Suggestions for your coach to review. Not medical advice.</p>
+    <p>Fictional product demo · Ruleset 1.0.0</p>
+  </footer>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
