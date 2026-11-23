@@ -118,6 +118,7 @@ function scoreCandidate(originalExercise, candidate) {
 function rationale(originalExercise, candidate, prescription) {
   const rules = ["R1_MOVEMENT_FAMILY", "R2_EQUIPMENT_PRESENT", "R3_CONSTRAINT_CLEAR", "R4_RPE_NOT_INCREASED"];
   if (candidate.loadCeiling) rules.push("R5_LOAD_CEILING_DISCLOSED");
+  if (candidate.requiredFlag) rules.push("R8_CLIENT_PREFERENCE");
   if (originalExercise.laterality !== candidate.laterality) rules.push("R6_LATERALITY_DISCLOSED");
   const reasons = [
     `${originalExercise.name} needs equipment this gym does not have.`,
@@ -198,6 +199,14 @@ export function adaptWorkout(workout, availableEquipment, client = demoClient) {
   });
 }
 
+export function applyAlternative(adaptation, exerciseId, availableEquipment, client = demoClient) {
+  const option = adaptation.alternatives.find(item => item.exercise.id === exerciseId);
+  if (!option || option.coachOnly || !hasEquipment(option.exercise, availableEquipment)) throw new Error("Alternative is not rules-eligible");
+  const prescription = prescriptionFor(adaptation.originalPrescription, option.exercise);
+  const explanation = rationale(adaptation.originalExercise, option.exercise, prescription);
+  return { ...adaptation, status:"substituted", exercise:option.exercise, prescription, reason:explanation.text, rules:explanation.rules };
+}
+
 export function formatPrescription(rx) {
   if (!rx) return "Coach decision needed";
   const load = rx.loadKg ? ` · ${rx.loadKg} kg` : "";
@@ -208,6 +217,8 @@ export function validateAdaptations(adaptations, availableEquipment) {
   return adaptations.every(item => {
     if (!item.exercise) return true;
     if (!hasEquipment(item.exercise, availableEquipment)) return false;
+    if (hasEquipment(item.originalExercise, availableEquipment) && item.exercise.id !== item.originalExercise.id) return false;
+    if (item.exercise.id !== item.originalExercise.id && (item.exercise.complexity > item.originalExercise.complexity || item.exercise.impact > item.originalExercise.impact)) return false;
     if (item.prescription?.rpe > item.originalPrescription.rpe) return false;
     if (item.exercise.id !== item.originalExercise.id && item.prescription?.loadKg) return false;
     return true;
