@@ -210,7 +210,8 @@ export function applyAlternative(adaptation, exerciseId, availableEquipment, cli
 export function formatPrescription(rx) {
   if (!rx) return "Coach decision needed";
   const load = rx.loadKg ? ` · ${rx.loadKg} kg` : "";
-  return `${rx.sets} sets x ${rx.reps} · RPE ≤ ${rx.rpe} · ${rx.restSec}s rest${load}`;
+  const tempo = rx.tempo ? ` · ${rx.tempo} tempo` : "";
+  return `${rx.sets} sets x ${rx.reps} · RPE ≤ ${rx.rpe} · ${rx.restSec}s rest${tempo}${load}`;
 }
 
 export function validateAdaptations(adaptations, availableEquipment) {
