@@ -1,5 +1,5 @@
 import {
-  adaptWorkout, demoClient, demoWorkout, equipmentCatalog, exercises,
+  applyAlternative, adaptWorkout, demoClient, demoWorkout, equipmentCatalog, exercises,
   formatPrescription, gyms, RULESET_VERSION, validateAdaptations
 } from "./engine.js";
 
@@ -189,12 +189,7 @@ document.addEventListener("change", event => {
   }
   if (event.target.matches("[data-alt]") && event.target.value) {
     const itemId = event.target.dataset.alt;
-    const selected = exerciseById(event.target.value);
-    const adaptations = state.adaptations.map(item => item.id === itemId ? {
-      ...item, exercise:selected, status:"substituted",
-      prescription:{...item.originalPrescription, exerciseId:selected.id, loadKg:undefined, rpe:Math.min(item.originalPrescription.rpe,7), loadGuidance:"Coach-edited option; use only the displayed RPE ceiling."},
-      reason:"Maya selected another rules-eligible option. Equipment and constraint filters still pass."
-    } : item);
+    const adaptations = state.adaptations.map(item => item.id === itemId ? applyAlternative(item, event.target.value, state.equipment, demoClient) : item);
     setState({adaptations, decisions:{...state.decisions,[itemId]:"Edited"}});
   }
 });
