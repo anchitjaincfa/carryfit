@@ -155,7 +155,7 @@ export function adaptWorkout(workout, availableEquipment, client = demoClient) {
       .filter(candidate => candidate.impact <= originalExercise.impact)
       .map(candidate => ({
         candidate,
-        score: scoreCandidate(originalExercise, candidate),
+        score: scoreCandidate(originalExercise, candidate) + (candidate.requiredFlag && client.flags.includes(candidate.requiredFlag) ? 30 : 0),
         coachOnly: candidate.coachOnly || candidate.complexity > originalExercise.complexity
       }))
       .sort((a, b) => b.score - a.score || a.candidate.id.localeCompare(b.candidate.id));
