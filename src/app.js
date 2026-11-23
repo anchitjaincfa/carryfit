@@ -88,7 +88,7 @@ function equipmentScreen() {
     <fieldset class="equipment-fieldset">
       <legend>Confirmed equipment at ${selectedGym.name}</legend>
       <div class="equipment-grid">
-        ${Object.entries(equipmentCatalog).map(([id,item]) => `<label class="equipment-check"><input type="checkbox" value="${id}" ${state.equipment.includes(id)?"checked":""}><span>${item.label}<small>${item.detail || "available"}</small></span></label>`).join("")}
+        ${Object.entries(equipmentCatalog).map(([id,item]) => `<label class="equipment-check"><input id="eq-${id}" type="checkbox" value="${id}" ${state.equipment.includes(id)?"checked":""}><span>${item.label}<small>${item.detail || "available"}</small></span></label>`).join("")}
       </div>
     </fieldset>
     <div class="action-row"><button class="secondary-button" data-action="back-readiness">Back</button><button class="primary-button" data-action="build-plan" ${state.equipment.length===0?"disabled":""}>Build proposed plan <span aria-hidden="true">→</span></button></div>`);
@@ -100,10 +100,10 @@ function diffCard(item, coach = false) {
   const statusLabel = item.status === "unchanged" ? "No change" : item.status === "substituted" ? "Changed" : "Coach needed";
   const alternativeOptions = item.alternatives.filter(option => !option.coachOnly && option.exercise.id !== item.exercise?.id);
   const coachControls = coach ? `
-    ${alternativeOptions.length ? `<label class="microcopy" for="alt-${item.id}" style="margin-left:18px">Eligible alternative</label><select class="coach-select" id="alt-${item.id}" data-alt="${item.id}"><option value="">Keep current recommendation</option>${alternativeOptions.map(option => `<option value="${option.exercise.id}">${option.exercise.name}</option>`).join("")}</select>` : ""}
+    ${alternativeOptions.length ? `<label class="microcopy coach-label" for="alt-${item.id}">Eligible alternative</label><select class="coach-select" id="alt-${item.id}" data-alt="${item.id}"><option value="">Keep current recommendation</option>${alternativeOptions.map(option => `<option value="${option.exercise.id}">${option.exercise.name}</option>`).join("")}</select>` : ""}
     <div class="coach-decision">
       <button id="approve-${item.id}" class="secondary-button" data-decision="approve" data-item="${item.id}" ${item.status==="no_match"?"disabled":""}>Approve</button>
-      <button class="secondary-button" data-decision="skip" data-item="${item.id}">Skip today</button>
+      <button id="skip-${item.id}" class="secondary-button" data-decision="skip" data-item="${item.id}">Skip today</button>
       <span class="status-chip ${state.decisions[item.id] ? "unchanged" : "substituted"}">${state.decisions[item.id] || "Needs decision"}</span>
     </div>` : "";
   return `<article class="${coach?"coach-card":"adapt-card"}">
@@ -138,7 +138,7 @@ function pendingScreen() {
 function coachScreen() {
   const decided = Object.keys(state.decisions).length;
   const allDecided = decided === state.adaptations.length;
-  return shell(`${screenHeader("Coach queue · 1 request","Alex is waiting at Harbor Hotel.","Review the proposed prescription, not just the exercise name. Higher-complexity options are never auto-applied.")}
+  return shell(`${screenHeader("Coach queue · 1 request","Alex is waiting at ${gyms[state.gymId].name}.","Review the proposed prescription, not just the exercise name. Higher-complexity options are never auto-applied.")}
     <div class="coach-toolbar"><strong>${decided} / ${state.adaptations.length} decided</strong><span>Rules rerun after every equipment change</span></div>
     <div class="coach-list">${state.adaptations.map(item => diffCard(item, true)).join("")}</div>
     <div class="action-row"><button class="danger-button" data-action="reject-plan">Reject plan</button><button class="primary-button" data-action="approve-plan" ${!allDecided?"disabled":""}>Approve for Alex <span aria-hidden="true">→</span></button></div>`);
