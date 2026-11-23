@@ -1,0 +1,14 @@
+{
+  "name": "carryfit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coach-approved travel workout adaptation demo",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 3000"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
