@@ -22,9 +22,11 @@ function saveState() {
   sessionStorage.setItem("carryfit-demo", JSON.stringify(state));
 }
 function setState(patch) {
+  const focusId = document.activeElement?.id;
+  const stageChanged = patch.stage !== undefined && patch.stage !== state.stage;
   state = { ...state, ...patch };
   saveState();
-  render();
+  render({ focusId, stageChanged });
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
@@ -162,7 +164,7 @@ function rejectedScreen() {
     <div class="action-row"><button class="secondary-button" data-action="view-coach">Return to review</button><button class="ghost-button" data-action="reset">Reset demo</button></div>`);
 }
 
-function render() {
+function render(options = {}) {
   document.querySelectorAll("[data-role]").forEach(button => button.classList.toggle("active", button.dataset.role === state.role));
   if (state.role === "coach" && ["pending","coach"].includes(state.stage)) state.stage = "coach";
   if (state.role === "client" && state.stage === "coach") state.stage = "pending";
@@ -173,7 +175,10 @@ function render() {
     approved:approvedScreen, rejected:rejectedScreen
   };
   app.innerHTML = (views[state.stage] || readinessScreen)();
-  requestAnimationFrame(() => app.querySelector(".screen-title")?.focus({preventScroll:true}));
+  requestAnimationFrame(() => {
+    if (options.stageChanged) app.querySelector(".screen-title")?.focus({preventScroll:true});
+    else if (options.focusId) document.getElementById(options.focusId)?.focus({preventScroll:true});
+  });
 }
 
 document.addEventListener("change", event => {
