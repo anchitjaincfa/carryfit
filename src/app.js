@@ -100,7 +100,7 @@ function diffCard(item, coach = false) {
   const coachControls = coach ? `
     ${alternativeOptions.length ? `<label class="microcopy" for="alt-${item.id}" style="margin-left:18px">Eligible alternative</label><select class="coach-select" id="alt-${item.id}" data-alt="${item.id}"><option value="">Keep current recommendation</option>${alternativeOptions.map(option => `<option value="${option.exercise.id}">${option.exercise.name}</option>`).join("")}</select>` : ""}
     <div class="coach-decision">
-      <button class="secondary-button" data-decision="approve" data-item="${item.id}">Approve</button>
+      <button id="approve-${item.id}" class="secondary-button" data-decision="approve" data-item="${item.id}" ${item.status==="no_match"?"disabled":""}>Approve</button>
       <button class="secondary-button" data-decision="skip" data-item="${item.id}">Skip today</button>
       <span class="status-chip ${state.decisions[item.id] ? "unchanged" : "substituted"}">${state.decisions[item.id] || "Needs decision"}</span>
     </div>` : "";
