@@ -91,7 +91,8 @@ function equipmentScreen() {
         ${Object.entries(equipmentCatalog).map(([id,item]) => `<label class="equipment-check"><input id="eq-${id}" type="checkbox" value="${id}" ${state.equipment.includes(id)?"checked":""}><span>${item.label}<small>${item.detail || "available"}</small></span></label>`).join("")}
       </div>
     </fieldset>
-    <div class="action-row"><button class="secondary-button" data-action="back-readiness">Back</button><button class="primary-button" data-action="build-plan" ${state.equipment.length===0?"disabled":""}>Build proposed plan <span aria-hidden="true">→</span></button></div>`);
+    <label class="equipment-check equipment-confirm"><input id="equipment-confirmed" type="checkbox"><span>I checked this list against the room<small>Required before building the proposal</small></span></label>
+    <div class="action-row"><button class="secondary-button" data-action="back-readiness">Back</button><button class="primary-button" data-action="build-plan" disabled>Build proposed plan <span aria-hidden="true">→</span></button></div>`);
 }
 
 function diffCard(item, coach = false) {
@@ -182,6 +183,7 @@ function render(options = {}) {
 }
 
 document.addEventListener("change", event => {
+  if (event.target.id === "equipment-confirmed") { document.querySelector("[data-action=build-plan]").disabled = !event.target.checked; return; }
   if (event.target.name === "readiness") setState({readiness:event.target.value});
   if (event.target.closest(".equipment-check")) {
     const checked = [...document.querySelectorAll(".equipment-check input:checked")].map(input => input.value);
