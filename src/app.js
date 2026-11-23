@@ -236,7 +236,11 @@ document.addEventListener("click", event => {
   if (action === "send-coach") setState({stage:"pending",role:"client"});
   if (action === "view-coach") setState({stage:"coach",role:"coach"});
   if (action === "reject-plan") setState({stage:"rejected",role:"client"});
-  if (action === "approve-plan") setState({stage:"approved",role:"client",approvedAt:new Date().toISOString()});
+  if (action === "approve-plan") {
+    const unresolved = state.adaptations.some(item => !state.decisions[item.id] || (item.status === "no_match" && state.decisions[item.id] !== "Skip today"));
+    if (unresolved) { document.querySelector("#app-status").textContent = "Resolve every item before approval."; return; }
+    setState({stage:"approved",role:"client",approvedAt:new Date().toISOString()});
+  }
   if (action === "complete") {
     actionTarget.textContent = "Demo workout complete ✓";
     actionTarget.disabled = true;
